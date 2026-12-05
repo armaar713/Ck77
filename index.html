@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#190805">
+<title>FC Games — Demo</title>
+<style>
+:root{--red:#d71920;--orange:#ff8a00;--dark:#190805;--panel:#4a090d;--gold:#ffd36a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#4b1009 0,#1b0805 48%,#100503 100%);color:#fff;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:linear-gradient(110deg,#210600,#080302);border-bottom:1px solid #8b2815;position:sticky;top:0;z-index:5}
+.logo{font-weight:1000;font-size:34px;letter-spacing:-2px;color:#ffca52;text-shadow:2px 3px 0 #a32608,0 0 12px #ff6a00}.logo small{font-size:15px;color:white;letter-spacing:0}
+.head-actions{display:flex;gap:10px}.head-actions button{background:#8f1015;border:1px solid #ffad56;color:white;border-radius:12px;width:48px;height:44px;font-size:21px}
+.layout{display:grid;grid-template-columns:105px minmax(0,1fr);gap:16px;max-width:1100px;margin:14px auto;padding:0 14px}
+aside{display:flex;flex-direction:column;gap:12px}.cat{border:1px solid #ff9d42;background:linear-gradient(#a91c20,#58080d);color:white;border-radius:10px;min-height:88px;padding:10px 5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;cursor:pointer}.cat span{font-size:25px}.cat.active{outline:2px solid #ffd36a;box-shadow:0 0 14px #ff8b23}
+main{min-width:0}.section{background:linear-gradient(150deg,#6e1016,#3b070b);border-radius:18px;overflow:hidden;margin-bottom:20px;box-shadow:0 8px 25px #0008}.section-title{display:flex;align-items:center;justify-content:space-between;padding:14px 17px;background:linear-gradient(100deg,#ff8b00,#e51c20 70%);font-weight:900;font-size:20px}.section-title small{font-size:13px;background:#420809;padding:6px 11px;border-radius:20px}.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:14px}
+.game{min-width:0;min-height:145px;border:2px solid #a75b45;border-radius:14px;background:linear-gradient(145deg,#f8b84e,#8c101b 48%,#26060a);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 5px 10px;text-align:center;cursor:pointer;transition:.15s;box-shadow:inset 0 0 18px #fff2}
+.game:active{transform:scale(.97)}.emoji{font-size:48px;filter:drop-shadow(0 4px 3px #250000)}.game strong{font-size:14px;text-shadow:1px 2px 2px #300}.tag{font-size:10px;background:#280609aa;border-radius:20px;padding:3px 8px}
+.notice{margin:0 14px 14px;padding:10px 12px;background:#2a080a;border:1px solid #a64b31;border-radius:10px;color:#ffdca0;font-size:12px;line-height:1.5}
+.bottom{display:flex;justify-content:space-around;position:sticky;bottom:0;background:linear-gradient(#3a090c,#160604);border-top:1px solid #a64a2d;padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:4}.bottom button{background:none;border:0;color:#ffe1a2;font-weight:700;font-size:12px}.bottom b{display:block;font-size:23px;margin-bottom:2px}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}.modal.show{display:flex}.dialog{max-width:360px;width:100%;background:linear-gradient(145deg,#781018,#240609);border:1px solid #ffb15a;border-radius:18px;padding:22px;text-align:center;box-shadow:0 15px 50px #000}.dialog .emoji{font-size:62px}.dialog h2{margin:8px 0}.dialog p{color:#ffe2c0;font-size:14px;line-height:1.6}.dialog button{background:linear-gradient(90deg,#ff9b16,#df1b20);color:white;border:0;border-radius:10px;padding:11px 22px;font-weight:900}
+.empty{grid-column:1/-1;text-align:center;padding:25px;color:#ffd7b0}
+@media(max-width:600px){header{height:68px}.logo{font-size:30px}.layout{grid-template-columns:78px minmax(0,1fr);gap:9px;padding:0 8px;margin-top:10px}.cat{min-height:78px;font-size:12px}.cat span{font-size:22px}.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:10px}.game{min-height:132px}.section-title{font-size:17px;padding:12px}.emoji{font-size:43px}}
+</style>
+</head>
+<body>
+<header><div class="logo">FC <small>GAMES</small></div><div class="head-actions"><button aria-label="ভাষা">◎</button><button aria-label="মেনু">☰</button></div></header>
+<div class="layout">
+<aside id="categories">
+<button class="cat active" data-filter="all"><span>🔥</span>সেরা</button>
+<button class="cat" data-filter="arcade"><span>👑</span>আর্কেড</button>
+<button class="cat" data-filter="puzzle"><span>🧩</span>পাজল</button>
+<button class="cat" data-filter="sports"><span>⚽</span>স্পোর্টস</button>
+<button class="cat" data-filter="casual"><span>🎯</span>ক্যাজুয়াল</button>
+</aside>
+<main>
+<section class="section"><div class="section-title"><span>🔥 জনপ্রিয় ডেমো গেম</span><small>সব গেম ›</small></div><div class="games" id="games">
+<div class="game" data-type="arcade" data-name="Sky Pilot"><span class="tag">ডেমো</span><div class="emoji">✈️</div><strong>Sky Pilot</strong></div>
+<div class="game" data-type="arcade" data-name="Royal Crown"><span class="tag">ডেমো</span><div class="emoji">👑</div><strong>Royal Crown</strong></div>
+<div class="game" data-type="puzzle" data-name="Treasure Quest"><span class="tag">ডেমো</span><div class="emoji">🗝️</div><strong>Treasure Quest</strong></div>
+<div class="game" data-type="casual" data-name="Lucky Garden"><span class="tag">ডেমো</span><div class="emoji">🌻</div><strong>Lucky Garden</strong></div>
+<div class="game" data-type="sports" data-name="Street Football"><span class="tag">ডেমো</span><div class="emoji">⚽</div><strong>Street Football</strong></div>
+<div class="game" data-type="arcade" data-name="Dragon Quest"><span class="tag">ডেমো</span><div class="emoji">🐉</div><strong>Dragon Quest</strong></div>
+<div class="game" data-type="puzzle" data-name="Golden Tiles"><span class="tag">ডেমো</span><div class="emoji">🟨</div><strong>Golden Tiles</strong></div>
+<div class="game" data-type="casual" data-name="Fruit Match"><span class="tag">ডেমো</span><div class="emoji">🍉</div><strong>Fruit Match</strong></div>
+<div class="game" data-type="arcade" data-name="Space Run"><span class="tag">ডেমো</span><div class="emoji">🚀</div><strong>Space Run</strong></div>
+<div class="game" data-type="sports" data-name="Cricket Stars"><span class="tag">ডেমো</span><div class="emoji">🏏</div><strong>Cricket Stars</strong></div>
+<div class="game" data-type="puzzle" data-name="Magic Blocks"><span class="tag">ডেমো</span><div class="emoji">🧱</div><strong>Magic Blocks</strong></div>
+<div class="game" data-type="casual" data-name="Candy Pop"><span class="tag">ডেমো</span><div class="emoji">🍬</div><strong>Candy Pop</strong></div>
+</div><p class="notice">এটি FC-এর একটি বিনামূল্যের নমুনা ওয়েবসাইট। এখানে শুধু ডেমো গেমের কার্ড দেখানো হয়—কোনো টাকা জমা, বাজি, জুয়া বা টাকা তোলার ব্যবস্থা নেই।</p></section>
+</main>
+</div>
+<nav class="bottom"><button><b>⌂</b>হোম</button><button><b>🎁</b>অফার</button><button><b>🎮</b>গেম</button><button><b>ⓘ</b>তথ্য</button><button><b>☺</b>প্রোফাইল</button></nav>
+<div class="modal" id="modal"><div class="dialog"><div class="emoji" id="modalEmoji">🎮</div><h2 id="modalTitle">গেম</h2><p>এটি FC ওয়েবসাইটের ডেমো প্রিভিউ। আসল গেম বা অর্থ লেনদেন এখানে চালু নেই।</p><button id="close">ঠিক আছে</button></div></div>
+<script>
+const cards=[...document.querySelectorAll('.game')], cats=[...document.querySelectorAll('.cat')];
+cats.forEach(c=>c.addEventListener('click',()=>{cats.forEach(x=>x.classList.remove('active'));c.classList.add('active');let f=c.dataset.filter;cards.forEach(x=>x.style.display=(f==='all'||x.dataset.type===f)?'flex':'none')}));
+const modal=document.getElementById('modal');
+cards.forEach(c=>c.addEventListener('click',()=>{document.getElementById('modalTitle').textContent=c.dataset.name;document.getElementById('modalEmoji').textContent=c.querySelector('.emoji').textContent;modal.classList.add('show')}));
+document.getElementById('close').addEventListener('click',()=>modal.classList.remove('show'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+</script>
+</body></html>
